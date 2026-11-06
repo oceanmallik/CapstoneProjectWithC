@@ -1,4 +1,5 @@
 #include<stdio.h>
+#include "event.h"
 
 int main()
 {
@@ -15,7 +16,7 @@ int main()
         switch(choice)
         {
             case 1:
-                printf("Coming Soon here... \n");
+                event_menu();
                 break;
             case 0:
                 printf("Exiting Program. adiós!\n");
