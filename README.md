@@ -1,5 +1,8 @@
 # Event Management System
 
 
+To compile this project with gcc: 
 
-A C program managing events. 
+```c
+gcc program.c event.c -o program
+```
