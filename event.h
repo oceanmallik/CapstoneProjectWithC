@@ -15,4 +15,6 @@ typedef struct
 } Event;
 
 
+void event_menu(void);
+
 #endif
