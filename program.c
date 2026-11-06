@@ -2,7 +2,7 @@
 
 int main()
 {
-    int coice;
+    int choice;
     do
     {
         printf("EVENT MANAGEMENT SYSTEM\n");
@@ -10,9 +10,9 @@ int main()
         printf("1. Event Management (Add / Display)\n");
         printf("0. Exit Program\n");
 
-        scanf("%d", &coice);
+        scanf("%d", &choice);
 
-        switch(coice)
+        switch(choice)
         {
             case 1:
                 printf("Coming Soon here... \n");
@@ -24,7 +24,7 @@ int main()
                 printf("Invalid option, Sorry! Please choose 1 or 0. \n");
         }
     }
-    while (coice != 0);
+    while (choice != 0);
 
     return 0;
 }
