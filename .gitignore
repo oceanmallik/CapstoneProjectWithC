@@ -3,6 +3,7 @@
 
 // Now we will unignore all the c files in the project
 !*.c
+!*.h
 
 // Also unignore other files
 !*.gitignore
