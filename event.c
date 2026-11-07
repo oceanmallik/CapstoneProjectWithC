@@ -154,8 +154,9 @@ void search_event(void)
     Event e;
     int found = 0;
 
-    if (searchType == 1)
+    switch (searchType)
     {
+        case 1:
         int targetID;
         printf("Enter ID: \n");
         scanf("%d", &targetID);
@@ -181,10 +182,11 @@ void search_event(void)
         {
             printf("\nEvent was not found, try again! \n");
         }
-    }
-    else
-    {
-        printf("Invalid search option. \n");
+        break;
+        
+        default:
+            printf("Invalid search option. \n");
+            break;
     }
 
     fclose(file);
