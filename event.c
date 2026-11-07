@@ -99,19 +99,25 @@ void event_menu(void)
         printf("\nEvent Menu\n");
         printf("1. Create Event\n");
         printf("2. Show All Events\n");
+        printf("3. Delete an Event\n");
         printf("0. Back\n");
 
         printf("Enter coice: \n");
-
         scanf("%d", &choice);
 
-        if (choice == 1)
+        switch (choice)
         {
+        case 1:
             create_event();
-        }
-        else if (choice == 2)
-        {
+            break;
+        case 2:
             show_events();
+            break;
+        case 3:
+            printf("Delete Event");
+            break;
+        default:
+            break;
         }
         
     }
