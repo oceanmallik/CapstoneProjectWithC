@@ -1,5 +1,6 @@
 #include<stdio.h>
 #include "event.h"
+#include "attendee.h"
 
 int main()
 {
@@ -9,6 +10,7 @@ int main()
         printf("EVENT MANAGEMENT SYSTEM\n");
         printf("Type any number from the list to enter\n");
         printf("1. Event Management\n");
+        printf("2. Attendee Management\n");
         printf("0. Exit Program\n");
 
         scanf("%d", &choice);
@@ -17,6 +19,9 @@ int main()
         {
             case 1:
                 event_menu();
+                break;
+            case 2:
+                attendee_menu();
                 break;
             case 0:
                 printf("Exiting Program. adiós!\n");
