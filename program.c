@@ -8,7 +8,7 @@ int main()
     {
         printf("EVENT MANAGEMENT SYSTEM\n");
         printf("Type any number from the list to enter\n");
-        printf("1. Event Management (Add / Display)\n");
+        printf("1. Event Management\n");
         printf("0. Exit Program\n");
 
         scanf("%d", &choice);
