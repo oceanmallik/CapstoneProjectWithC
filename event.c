@@ -47,6 +47,33 @@ void create_event(void)
 
 }
 
+void show_events(void)
+{
+    FILE *file = fopen("events.dat", "rb");
+    if (file == NULL)
+    {
+        printf("\nNo Events here. \n");
+        return;
+    }
+
+    Event e;
+
+    printf("\nList of All Events\n");
+    while (fread(&e, sizeof(Event), 1, file) == 1)
+    {
+        printf("\nEvent ID: %d\n", e.id);
+        printf("Title: %s\n", e.title);
+        printf("Description: %s\n", e.description);
+        printf("Data/Time: %s\n", e.dateTime);
+        printf("Venue: %s, Room: %s\n", e.venue, e.room);
+        printf("Seats Available: %d/%d\n", e.remainingSeats, e.seatCapacity);
+        printf("Registration Fee: ৳%.2f\n", e.registrationFee);
+
+    }
+
+    fclose(file);
+}
+
 
 void event_menu(void)
 {
@@ -70,7 +97,7 @@ void event_menu(void)
         }
         else if (choice == 2)
         {
-            printf("Will Display all Events\n");
+            show_events();
         }
         
     }
