@@ -18,5 +18,6 @@ typedef struct
 void event_menu(void);
 void create_event(void);
 void show_events(void);
+void delete_event(void);
 
 #endif

@@ -89,6 +89,57 @@ void show_events(void)
     fclose(file);
 }
 
+void delete_event()
+{
+    FILE *file = fopen("events.dat", "rb");
+    if (file == NULL)
+    {
+        printf("\nNo events found to delete. ");
+        return;
+    }
+
+    FILE *temp = fopen("temp.dat", "wb");
+    if (temp == NULL)
+    {
+        printf("Error creating file. \n");
+    }
+
+    int targetID;
+    int found = 0;
+    Event e;
+
+    printf("\nEnter Event ID to delete: ");
+    scanf("%d", &targetID);
+
+    while (fread(&e, sizeof(Event), 1, file) == 1)
+    {
+        if (e.id == targetID)
+        {
+            found = 1;
+        }
+        else
+        {
+            fwrite(&e, sizeof(Event), 1, temp);
+        }
+    }
+
+    fclose(file);
+    fclose(temp);
+
+    if (found)
+    {
+        remove("events.dat");
+        rename("temp.dat", "events.dat");
+        printf("Event ID %d deleted successfully!\n", targetID);
+    }
+    else
+    {
+        remove("temp.dat");
+        printf("Event ID %d not found. \n", targetID);
+    }
+
+}
+
 
 void event_menu(void)
 {
@@ -114,7 +165,7 @@ void event_menu(void)
             show_events();
             break;
         case 3:
-            printf("Delete Event");
+            delete_event();
             break;
         default:
             break;
