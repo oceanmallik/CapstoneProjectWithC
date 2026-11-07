@@ -1,7 +1,22 @@
 #include <stdio.h>
 #include "event.h"
 
-static int currentID = 1;
+int id_manager(void)
+{
+    FILE *file = fopen("events.dat", "rb");
+    // if file is empty
+    if (file == NULL)
+    {
+        return 1;
+    }
+
+    //if file not empty
+    fseek(file, 0, SEEK_END);
+    long size = ftell(file);
+    fclose(file);
+
+    return (int)(size / sizeof(Event)) + 1;
+}
 
 void create_event(void)
 {
@@ -14,7 +29,7 @@ void create_event(void)
     }
 
     Event e;
-    e.id = currentID++;
+    e.id = id_manager();
 
     printf("\nEvent ID: %d\n", e.id);
 
@@ -89,7 +104,6 @@ void event_menu(void)
         printf("Enter coice: \n");
 
         scanf("%d", &choice);
-        getchar(); // clears enter key for fgets function
 
         if (choice == 1)
         {
