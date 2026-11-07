@@ -10,7 +10,7 @@ int id_manager(void)
         return 1;
     }
 
-    //if file not empty
+    // if file not empty
     fseek(file, 0, SEEK_END);
     long size = ftell(file);
     fclose(file);
@@ -38,13 +38,13 @@ void create_event(void)
 
     printf("Enter Description: \n");
     scanf(" %[^\n]", e.description);
-    
+
     printf("Enter Date and Time: \n");
     scanf(" %[^\n]", e.dateTime);
-    
+
     printf("Enter Venue: \n");
     scanf(" %[^\n]", e.venue);
-    
+
     printf("Enter Room: \n");
     scanf(" %[^\n]", e.room);
 
@@ -59,7 +59,6 @@ void create_event(void)
     fclose(file);
 
     printf("Event Recorded! \n");
-
 }
 
 void show_events(void)
@@ -83,7 +82,6 @@ void show_events(void)
         printf("Venue: %s, Room: %s\n", e.venue, e.room);
         printf("Seats Available: %d/%d\n", e.remainingSeats, e.seatCapacity);
         printf("Registration Fee: ৳%.2f\n", e.registrationFee);
-
     }
 
     fclose(file);
@@ -137,9 +135,60 @@ void delete_event()
         remove("temp.dat");
         printf("Event ID %d not found. \n", targetID);
     }
-
 }
 
+void search_event(void)
+{
+    FILE *file = fopen("events.dat", "rb");
+    if (file == NULL)
+    {
+        printf("\nNo events found to search\n");
+        return;
+    }
+
+    int searchType;
+    printf("\nSearch from Events\n");
+    printf("1. Search by ID\n");
+    scanf("%d", &searchType);
+
+    Event e;
+    int found = 0;
+
+    if (searchType == 1)
+    {
+        int targetID;
+        printf("Enter ID: \n");
+        scanf("%d", &targetID);
+
+        while (fread(&e, sizeof(Event), 1, file) == 1)
+        {
+            if (e.id == targetID)
+            {
+                printf("\nEvent Found\n");
+                printf("\nEvent ID: %d\n", e.id);
+                printf("Title: %s\n", e.title);
+                printf("Description: %s\n", e.description);
+                printf("Data/Time: %s\n", e.dateTime);
+                printf("Venue: %s, Room: %s\n", e.venue, e.room);
+                printf("Seats Available: %d/%d\n", e.remainingSeats, e.seatCapacity);
+                printf("Registration Fee: ৳%.2f\n", e.registrationFee);
+                found = 1;
+                break;
+            }
+        }
+
+        if (!found)
+        {
+            printf("\nEvent was not found, try again! \n");
+        }
+    }
+    else
+    {
+        printf("Invalid search option. \n");
+    }
+
+    fclose(file);
+}
 
 void event_menu(void)
 {
@@ -150,7 +199,8 @@ void event_menu(void)
         printf("\nEvent Menu\n");
         printf("1. Create Event\n");
         printf("2. Show All Events\n");
-        printf("3. Delete an Event\n");
+        printf("3. Search an Event\n");
+        printf("4. Delete an Event\n");
         printf("0. Back\n");
 
         printf("Enter coice: \n");
@@ -165,11 +215,13 @@ void event_menu(void)
             show_events();
             break;
         case 3:
+            search_event();
+            break;
+        case 4:
             delete_event();
             break;
         default:
             break;
         }
-        
     }
 }
