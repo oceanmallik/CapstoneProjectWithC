@@ -62,13 +62,117 @@ int attendee_id_manager(void)
         return 1;
     }
 
-    // file returns value so it now finds the file size
-    fseek(file, 0, SEEK_END);
-    long size = ftell(file);
+    int maxID = 0;
+    Attendee a;
+
+    // remembers the highest id
+    while (fread(&a, sizeof(Attendee), 1, file) == 1)
+    {
+        if (a.participantID > maxID)
+        {
+            maxID = a.participantID;
+        }
+    }
+
     fclose(file);
 
-    // returns number of record = (file size / size of one attendee) + 1
-    return (int)(size / sizeof(Attendee)) + 1;
+    // returns next id to the highest id :)
+    return maxID + 1;
+
+}
+
+void cancel_registration(void)
+{
+    // Part 1: removing the user from attendees.dat
+    // Open the file with read access
+    FILE *file = fopen("attendees.dat", "rb");
+
+    // Checks if file is empty
+    if (file == NULL)
+    {
+        printf("\nNo attendee found to cancel.\n");
+        return;
+    }
+
+    // We cannot edit the main file, so temp file it is
+    FILE *temp = fopen("temp.dat", "wb");
+    if (temp == NULL)
+    {
+        printf("Error creating file \n");
+        fclose(file);
+        return;
+    }
+
+    int targetID;
+    int found = 0;
+    int eventID = 0;
+    Attendee a;
+
+    printf("\nEnter participant ID to cancel: ");
+    scanf("%d", &targetID);
+
+    // will read every record and copy except the target id
+    while (fread(&a, sizeof(Attendee), 1, file) == 1)
+    {
+        // target found
+        if (a.participantID == targetID)
+        {
+            found = 1;
+            eventID = a.eventID;
+        }
+        // not the target, so it saves to temp
+        else
+        {
+            fwrite(&a, sizeof(Attendee), 1, temp);
+        }
+    }
+
+    fclose(file);
+    fclose(temp);
+
+    // not found, so no changes
+    if (!found)
+    {
+        remove("temp.dat");
+        printf("\nParticipant ID %d not found. \n", targetID);
+        return;
+    }
+
+    remove("attendees.dat");
+    rename("temp.dat", "attendees.dat");
+
+    // Part 2: giving back the seat
+    FILE *eventFile = fopen("events.dat", "rb");
+    if (eventFile != NULL)
+    {
+        temp = fopen("temp.dat", "wb");
+        if (temp == NULL)
+        {
+            printf("Error creating file.\n");
+            fclose(eventFile);
+            return;
+        }
+        Event e;
+        
+        // goes through full eventFile
+        while (fread(&e, sizeof(Event), 1, eventFile) == 1)
+        {
+            // remaining seat increases cause attendee quits
+            if (e.id = eventID)
+            {
+                e.remainingSeats++;
+            }
+            // writes them to a temp file
+            fwrite(&e, sizeof(Event), 1, temp);
+        }
+        
+        fclose(eventFile);
+        fclose(temp);
+        remove("events.dat");
+        rename("temp.dat", "events.dat");
+    }
+
+    printf("Registration of participation ID %d cancelled!\n", targetID);
 
 }
 
@@ -195,6 +299,7 @@ void attendee_menu(void)
         printf("\nAttendee Menu\n");
         printf("1. Register an Attendee\n");
         printf("2. Search for an Attendee with Event ID\n");
+        printf("3. Cancel Attendee Registration\n");
         printf("0. Back\n");
 
         printf("Enter coice: \n");
@@ -207,6 +312,9 @@ void attendee_menu(void)
                 break;
             case 2:
                 search_attendee();
+                break;
+            case 3:
+                cancel_registration();
                 break;
             default:
                 break;
