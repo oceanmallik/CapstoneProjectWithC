@@ -2,6 +2,55 @@
 #include "attendee.h"
 #include "event.h"
 
+void search_attendee(void)
+{
+    // Opens the file with Read Access
+    FILE *file = fopen("attendees.dat", "rb");
+
+    // Checks if the file is there
+    if (file == NULL)
+    {
+        printf("\nNo attendees found. \n");
+        return;
+    }
+
+    int targetID;
+    int found = 0;
+    Attendee a;
+
+    printf("\nEnter Event ID to view: ");
+    scanf("&d", &targetID);
+
+    // Reads all but prints the matching
+    while (fread(&a, sizeof(Attendee), 1, file) == 1)
+    {
+        if (a.eventID == targetID)
+        {
+            if (!found)
+            {
+                printf("\nAttendees of Event ID %d\n", targetID);
+            }
+
+
+            printf("\nParticipant ID: %d\n", a.participantID);
+            printf("Name: %s\n", a.name);
+            printf("Email: %s\n", a.email);
+            printf("Phone: %s\n", a.phone);
+
+            found = 1;
+        }
+    }
+
+    fclose(file);
+
+
+    if (!found)
+    {
+        printf("\nNo attendees registed for Event ID %d\n", targetID);
+    }
+}
+
+// Checks available ID
 int attendee_id_manager(void)
 {
     // Opens the file with Read Access
@@ -23,6 +72,7 @@ int attendee_id_manager(void)
 
 }
 
+// Yeah, registers
 void register_attendee(void)
 {
     // Opens the file with Read and Write access
@@ -144,7 +194,7 @@ void attendee_menu(void)
     {
         printf("\nAttendee Menu\n");
         printf("1. Register an Attendee\n");
-        printf("2. Search for an Attendee\n");
+        printf("2. Search for an Attendee with Event ID\n");
         printf("0. Back\n");
 
         printf("Enter coice: \n");
@@ -156,7 +206,7 @@ void attendee_menu(void)
                 register_attendee();
                 break;
             case 2:
-                printf("Coming soon\n");
+                search_attendee();
                 break;
             default:
                 break;
