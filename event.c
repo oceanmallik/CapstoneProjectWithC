@@ -1,20 +1,24 @@
 #include <stdio.h>
 #include "event.h"
 
+// generates next EventID
 int id_manager(void)
 {
+    // Opens the data file for reading
     FILE *file = fopen("events.dat", "rb");
-    // if file is empty
+
+    // if file is empty, it closes and returns 1 for use
     if (file == NULL)
     {
         return 1;
     }
 
-    // if file not empty
+    // if file exists, jumps to the end to find size
     fseek(file, 0, SEEK_END);
     long size = ftell(file);
     fclose(file);
 
+    // returns Number of records = (file size / size of one event)
     return (int)(size / sizeof(Event)) + 1;
 }
 
