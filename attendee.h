@@ -10,6 +10,7 @@ typedef struct
     int eventID;
 } Attendee;
 
+// Functions: 
 void attendee_menu(void);
 
 
