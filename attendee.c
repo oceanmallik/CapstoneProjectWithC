@@ -19,7 +19,7 @@ void search_attendee(void)
     Attendee a;
 
     printf("\nEnter Event ID to view: ");
-    scanf("&d", &targetID);
+    scanf("%d", &targetID);
 
     // Reads all but prints the matching
     while (fread(&a, sizeof(Attendee), 1, file) == 1)
