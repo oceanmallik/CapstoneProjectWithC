@@ -4,7 +4,7 @@
 // generates next EventID
 int id_manager(void)
 {
-    // Opens the data file for reading
+    // Opens file with Read access
     FILE *file = fopen("events.dat", "rb");
 
     // if file is empty, it closes and returns 1 for use
@@ -22,8 +22,10 @@ int id_manager(void)
     return (int)(size / sizeof(Event)) + 1;
 }
 
+// Creates new entry of events on events.dat file
 void create_event(void)
 {
+    // Opens file with append binary access
     FILE *file = fopen("events.dat", "ab");
     if (file == NULL)
     {
@@ -33,8 +35,10 @@ void create_event(void)
     }
 
     Event e;
+    // Assigns the next ID
     e.id = id_manager();
 
+    // " %[^\n]" skips leading whitespace, then reads the whole line
     printf("\nEvent ID: %d\n", e.id);
 
     printf("Enter Title: \n");
@@ -54,11 +58,13 @@ void create_event(void)
 
     printf("Enter Seat Capacity: \n");
     scanf("%d", &e.seatCapacity);
+    // Nobody gets registered at the beginning, all the seats remains available
     e.remainingSeats = e.seatCapacity;
 
     printf("Enter Registration Fee: \n");
     scanf("%lf", &e.registrationFee);
 
+    // Writes the new entry to the file
     fwrite(&e, sizeof(Event), 1, file);
     fclose(file);
 
