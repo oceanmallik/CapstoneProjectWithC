@@ -13,6 +13,7 @@ typedef struct
 // Functions: 
 void attendee_menu(void);
 void register_attendee(void);
+void search_attendee(void);
 
 
 #endif
