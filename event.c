@@ -89,13 +89,17 @@ void show_events(void)
 
 void delete_event()
 {
+    // Opens the binary file
     FILE *file = fopen("events.dat", "rb");
+
+    // If file empty
     if (file == NULL)
     {
         printf("\nNo events found to delete. ");
         return;
     }
 
+    // We cannot edit the main file, so we make a temp file
     FILE *temp = fopen("temp.dat", "wb");
     if (temp == NULL)
     {
@@ -109,29 +113,35 @@ void delete_event()
     printf("\nEnter Event ID to delete: ");
     scanf("%d", &targetID);
 
+    // Reads every record 1 time
     while (fread(&e, sizeof(Event), 1, file) == 1)
     {
         if (e.id == targetID)
         {
+            // target id gets found
             found = 1;
         }
         else
         {
+            // not gets found, continues to copy to temp file
             fwrite(&e, sizeof(Event), 1, temp);
         }
     }
 
+    // Closes both files and says goodbye. :'(
     fclose(file);
     fclose(temp);
 
     if (found)
     {
+        // deletes events.dat(old) and renames temp.dat to events.dat (new)
         remove("events.dat");
         rename("temp.dat", "events.dat");
         printf("Event ID %d deleted successfully!\n", targetID);
     }
     else
     {
+        // Not deleted, so removes temp.dat
         remove("temp.dat");
         printf("Event ID %d not found. \n", targetID);
     }
