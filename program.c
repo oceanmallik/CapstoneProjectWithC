@@ -18,9 +18,11 @@ int main()
         switch(choice)
         {
             case 1:
+                // Event Management Function called from event.c
                 event_menu();
                 break;
             case 2:
+                // Attendee Management Function called from attendee.c
                 attendee_menu();
                 break;
             case 0:
