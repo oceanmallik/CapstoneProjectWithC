@@ -71,9 +71,13 @@ void create_event(void)
     printf("Event Recorded! \n");
 }
 
+// Simply prints the event :)
 void show_events(void)
 {
+    // Opens file with Read access
     FILE *file = fopen("events.dat", "rb");
+
+    // Checks if file is empty or not
     if (file == NULL)
     {
         printf("\nNo Events here. \n");
@@ -83,6 +87,11 @@ void show_events(void)
     Event e;
 
     printf("\nList of All Events\n");
+
+    // &e means where to store data
+    // sizeof(Event) means Event struct size
+    // 1 is telling to read one event at a time
+    // file tells where to read from, it reads from *file we opened before
     while (fread(&e, sizeof(Event), 1, file) == 1)
     {
         printf("\nEvent ID: %d\n", e.id);
@@ -99,7 +108,7 @@ void show_events(void)
 
 void delete_event()
 {
-    // Opens the binary file
+    // Opens the binary file with Read access
     FILE *file = fopen("events.dat", "rb");
 
     // If file empty
@@ -123,7 +132,7 @@ void delete_event()
     printf("\nEnter Event ID to delete: ");
     scanf("%d", &targetID);
 
-    // Reads every record 1 time
+    // Reads every record 1 time, explained on create_event() function
     while (fread(&e, sizeof(Event), 1, file) == 1)
     {
         if (e.id == targetID)
@@ -157,15 +166,20 @@ void delete_event()
     }
 }
 
+// Searches for event
 void search_event(void)
 {
+    // Opens binary file with Read Access
     FILE *file = fopen("events.dat", "rb");
+
+    // Checks if the file is empty or not
     if (file == NULL)
     {
         printf("\nNo events found to search\n");
         return;
     }
 
+    // Selects the type of search
     int searchType;
     printf("\nSearch from Events\n");
     printf("1. Search by ID\n");
@@ -176,11 +190,13 @@ void search_event(void)
 
     switch (searchType)
     {
-        case 1:
+    case 1:
+    {
         int targetID;
         printf("Enter ID: \n");
         scanf("%d", &targetID);
 
+        // Explained previously, scan records one by one until a match or end of file
         while (fread(&e, sizeof(Event), 1, file) == 1)
         {
             if (e.id == targetID)
@@ -194,24 +210,28 @@ void search_event(void)
                 printf("Seats Available: %d/%d\n", e.remainingSeats, e.seatCapacity);
                 printf("Registration Fee: ৳%.2f\n", e.registrationFee);
                 found = 1;
+                // found, so no need to read anymore
                 break;
             }
         }
 
+        // if no match found
         if (!found)
         {
             printf("\nEvent was not found, try again! \n");
         }
         break;
-        
-        default:
-            printf("Invalid search option. \n");
-            break;
+    }
+
+    default:
+        printf("Invalid search option. \n");
+        break;
     }
 
     fclose(file);
 }
 
+// Main Menu Loop
 void event_menu(void)
 {
     int choice = -1;
