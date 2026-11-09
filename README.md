@@ -19,12 +19,12 @@
 | Event Management | | 4. Delete an Event | D |
 | Event Management | | 5. Update an Event | UD |
 | Event Management | Update an Event | 1. Title | D |
-| Event Management | Update an Event | 2. Description | UD |
-| Event Management | Update an Event | 3. Date and Time | UD |
-| Event Management | Update an Event | 4. Venue | UD |
-| Event Management | Update an Event | 5. Room | UD |
+| Event Management | Update an Event | 2. Description | D |
+| Event Management | Update an Event | 3. Date and Time | D |
+| Event Management | Update an Event | 4. Venue | D |
+| Event Management | Update an Event | 5. Room | D |
 | Event Management | Update an Event | 6. Seat Capacity | UD |
-| Event Management | Update an Event | 7. Registration Fee | UD |
+| Event Management | Update an Event | 7. Registration Fee | D |
 | Event Management | Update an Event | 0. Back | D |
 | Event Management | | 0. Back | D |
 | Attendee Management | | 1. Register an Attendee | D |
