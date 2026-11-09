@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include "event.h"
 
 // generates next EventID
@@ -69,6 +70,106 @@ void create_event(void)
     fclose(file);
 
     printf("Event Recorded! \n");
+}
+
+// Existing event updater
+
+void update_event(void)
+{
+    // Opens file with Read Access
+    FILE *file = fopen("events.dat", "rb");
+
+    // checks if file empty
+    if (file == NULL)
+    {
+        printf("\nNo events found to update\n");
+        return;
+    }
+
+    int targetID;
+    int choice;
+    char newTitle[100];
+
+    printf("\nEnter Event ID to update: ");
+    scanf("%d", &targetID);
+
+    printf("\nWhat information to update? \n");
+    printf("1. Title\n");
+    printf("2. Description\n");
+    printf("3. Date and Time\n");
+    printf("4. Venue\n");
+    printf("5. Room\n");
+    printf("6. Seat Capacity\n");
+    printf("7. Registration Fee\n");
+    printf("0. Back\n");
+
+    printf("Enter Choice: \n");
+    scanf("%d", &choice);
+
+    switch (choice)
+    {
+    case 1:
+        printf("Enter new title: \n");
+        scanf(" %[^\n]", newTitle);
+        break;
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 0:
+        fclose(file);
+        return;
+    default:
+        printf("Invalid Input\n");
+        fclose(file);
+        return;
+    }
+
+    // using the temp file method
+    // Opening file with Write access
+    FILE *temp = fopen("temp.dat", "wb");
+
+    if (temp == NULL)
+    {
+        printf("Error creating file. \n");
+        fclose(file);
+        return;
+    }
+
+    int found = 0;
+    Event e;
+
+    // Reads every record, copies, target gets new title
+    while (fread(&e, sizeof(Event), 1, file) == 1)
+    {
+        if (e.id == targetID)
+        {
+            found = 1;
+            strcpy(e.title, newTitle);
+        }
+
+        // saves the files to temp file
+        fwrite(&e, sizeof(Event), 1, temp);
+    }
+
+    fclose(file);
+    fclose(temp);
+
+    // deletes old events.dat file and renames temp.dat to events.dat
+    if (found)
+    {
+        remove("events.dat");
+        rename("temp.dat", "events.dat");
+        printf("Event ID %d updated successfully!\n", targetID);
+    }
+    else
+    {
+        // this run if anything not found to change
+        remove("temp.dat");
+        printf("Event ID %d not found. \n", targetID);
+    }
 }
 
 // Simply prints the event :)
@@ -242,7 +343,8 @@ void event_menu(void)
         printf("1. Create Event\n");
         printf("2. Show All Events\n");
         printf("3. Search an Event\n");
-        printf("4. Delete an Event\n");
+        printf("4. Update an Event\n");
+        printf("5. Delete an Event\n");
         printf("0. Back\n");
 
         printf("Enter coice: \n");
@@ -260,6 +362,9 @@ void event_menu(void)
             search_event();
             break;
         case 4:
+            update_event();
+            break;
+        case 5:
             delete_event();
             break;
         default:

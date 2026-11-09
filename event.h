@@ -19,5 +19,6 @@ void event_menu(void);
 void create_event(void);
 void show_events(void);
 void delete_event(void);
+void update_event(void);
 
 #endif
