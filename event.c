@@ -88,7 +88,8 @@ void update_event(void)
 
     int targetID;
     int choice;
-    char newTitle[100];
+    char newText[200];
+    double newFee = 0;
 
     printf("\nEnter Event ID to update: ");
     scanf("%d", &targetID);
@@ -110,14 +111,30 @@ void update_event(void)
     {
     case 1:
         printf("Enter new title: \n");
-        scanf(" %[^\n]", newTitle);
+        scanf(" %[^\n]", newText);
         break;
     case 2:
+        printf("Enter new description: \n");
+        scanf(" %[^\n]", newText);
+        break;
     case 3:
+        printf("Enter new date and time: \n");
+        scanf(" %[^\n]", newText);
+        break;
     case 4:
+        printf("Enter new venue: \n");
+        scanf(" %[^\n]", newText);
+        break;
     case 5:
+        printf("Enter new room: \n");
+        scanf(" %[^\n]", newText);
+        break;
     case 6:
+    // space for seat capacity
     case 7:
+        printf("Enter new registration fee: \n");
+        scanf("%lf", &newFee);
+        break;
     case 0:
         fclose(file);
         return;
@@ -147,7 +164,31 @@ void update_event(void)
         if (e.id == targetID)
         {
             found = 1;
-            strcpy(e.title, newTitle);
+            // strcpy(e.title, newTitle);
+
+            switch (choice)
+            {
+            case 1:
+                strcpy(e.title, newText);
+                break;
+            case 2:
+                strcpy(e.description, newText);
+                break;
+            case 3:
+                strcpy(e.dateTime, newText);
+                break;
+            case 4:
+                strcpy(e.venue, newText);
+                break;
+            case 5:
+                strcpy(e.room, newText);
+                break;
+            case 6:
+            // Seat Capacity
+            case 7:
+                e.registrationFee = newFee;
+                break;
+            }
         }
 
         // saves the files to temp file
