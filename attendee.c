@@ -81,6 +81,62 @@ int attendee_id_manager(void)
 
 }
 
+// attendee info update
+void update_attendee(void)
+{
+    // Open the file with Read Access
+    FILE *file = fopen("attendees.dat", "rb");
+
+    // checks if empty
+    if (file == NULL)
+    {
+        printf("\nNo attendees found to update\n");
+        return;
+    }
+
+    int targetID;
+    int choice;
+    char newText[100];
+
+    printf("\nEnter Participant ID to update: ");
+    scanf("%d", &targetID);
+
+
+    printf("\nWhat information to update?\n");
+    printf("1. Name\n");
+    printf("2. Email\n");
+    printf("3. Phone Number\n");
+    printf("0. Back\n");
+    printf("Enter Choice: \n");
+    scanf("%d", &choice);
+
+
+    switch (choice)
+    {
+        case 1:
+            printf("Enter new name: \n");
+            scanf(" %[^\n]", newText);
+            break;
+        case 2:
+            printf("Enter new email: \n");
+            scanf(" %[^\n]", newText);
+            break;
+        case 3:
+            printf("Enter new Phone Number: \n");
+            scanf(" %[^\n]", newText);
+            break;
+        case 0:
+            fclose(file);
+            return;
+        default:
+            printf("Invalid Input\n");
+            fclose(file);
+            return;
+    }
+    // Main code will go here, I will work later...
+}
+
+// registration canceletion or deletion
 void cancel_registration(void)
 {
     // Part 1: removing the user from attendees.dat
