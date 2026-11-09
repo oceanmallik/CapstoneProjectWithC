@@ -158,7 +158,7 @@ void cancel_registration(void)
         while (fread(&e, sizeof(Event), 1, eventFile) == 1)
         {
             // remaining seat increases cause attendee quits
-            if (e.id = eventID)
+            if (e.id == eventID)
             {
                 e.remainingSeats++;
             }
