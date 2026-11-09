@@ -14,13 +14,22 @@ int id_manager(void)
         return 1;
     }
 
-    // if file exists, jumps to the end to find size
-    fseek(file, 0, SEEK_END);
-    long size = ftell(file);
+    int maxID = 0;
+    Event e;
+
+    // Remembers highest id
+    while (fread(&e, sizeof(Event), 1, file) == 1)
+    {
+        if (e.id > maxID)
+        {
+            maxID = e.id;
+        }
+    }
+
     fclose(file);
 
-    // returns Number of records = (file size / size of one event)
-    return (int)(size / sizeof(Event)) + 1;
+    // returns next id after the highest
+    return maxID + 1;
 }
 
 // Creates new entry of events on events.dat file
