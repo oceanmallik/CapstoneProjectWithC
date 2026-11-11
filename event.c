@@ -99,6 +99,7 @@ void update_event(void)
     int choice;
     char newText[200];
     double newFee = 0;
+    int newCapacity = 0;
 
     printf("\nEnter Event ID to update: ");
     scanf("%d", &targetID);
@@ -139,7 +140,9 @@ void update_event(void)
         scanf(" %[^\n]", newText);
         break;
     case 6:
-    // space for seat capacity
+        printf("Enter new seat capacity: \n");
+        scanf("%d", &newCapacity);
+        break;
     case 7:
         printf("Enter new registration fee: \n");
         scanf("%lf", &newFee);
@@ -166,6 +169,8 @@ void update_event(void)
 
     int found = 0;
     Event e;
+    int registered = 0;
+    int tooSmall = 0;
 
     // Reads every record, copies, target gets new title
     while (fread(&e, sizeof(Event), 1, file) == 1)
@@ -193,7 +198,22 @@ void update_event(void)
                 strcpy(e.room, newText);
                 break;
             case 6:
-            // Seat Capacity
+                registered = e.seatCapacity - e.remainingSeats;
+
+
+                if (newCapacity < registered)
+                {
+                    // cannot go below the people already registered
+                    tooSmall = 1;
+                }
+                else
+                {
+                    e.seatCapacity = newCapacity;
+                    // remaining seats = new capacity - seats already taken
+                    e.remainingSeats = newCapacity - registered;
+                }
+
+                break;
             case 7:
                 e.registrationFee = newFee;
                 break;
@@ -208,11 +228,16 @@ void update_event(void)
     fclose(temp);
 
     // deletes old events.dat file and renames temp.dat to events.dat
-    if (found)
+    if (found && !tooSmall)
     {
         remove("events.dat");
         rename("temp.dat", "events.dat");
         printf("Event ID %d updated successfully!\n", targetID);
+    }
+    else if (found && tooSmall)
+    {
+        remove("temp.dat");
+        printf("Cannot set %d cause %d attendees already registered. \n", newCapacity, registered);
     }
     else
     {
