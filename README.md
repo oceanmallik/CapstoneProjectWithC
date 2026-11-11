@@ -23,7 +23,7 @@
 | Event Management | Update an Event | 3. Date and Time | D |
 | Event Management | Update an Event | 4. Venue | D |
 | Event Management | Update an Event | 5. Room | D |
-| Event Management | Update an Event | 6. Seat Capacity | UD |
+| Event Management | Update an Event | 6. Seat Capacity | D |
 | Event Management | Update an Event | 7. Registration Fee | D |
 | Event Management | Update an Event | 0. Back | D |
 | Event Management | | 0. Back | D |
