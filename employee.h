@@ -9,13 +9,19 @@ typedef struct
     char phone[20];
     char role[50];
     double salary;
-    int eventID;
 } Employee;
+
+typedef struct
+{
+    int employeeID;
+    int eventID;
+} Assignment;
+
 
 // Functions: 
 void employee_menu(void);
 void register_employee(void);
 void show_employees(void);
-
+void assign_employee(void);
 
 #endif

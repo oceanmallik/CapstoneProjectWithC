@@ -23,7 +23,6 @@ void show_employees(void)
     while (fread(&emp, sizeof(Employee), 1, file) == 1)
     {
         printf("\nEmployee ID: %d\n", emp.employeeID);
-        printf("Event ID: %d\n", emp.eventID);
         printf("Name: %s\n", emp.name);
         printf("Email: %s\n", emp.email);
         printf("Phone: %s\n", emp.phone);
@@ -67,65 +66,20 @@ int employee_id_manager(void)
 // Registers an employee to an event
 void register_employee(void)
 {
-    // Opens the file with Read and Write access
-    FILE *eventFile = fopen("events.dat", "rb+");
-
-    // Checks if the file is empty or not
-    if (eventFile == NULL)
-    {
-        printf("\nNo events found, first try creating an event. ");
-        return;
-    }
-
-    int targetID;
-    int found = 0;
-    Event e;
-
-    printf("\nEnter Event ID to assign the employee to: ");
-    scanf("%d", &targetID);
-
-    // checks if the event is real or not (existence)
-    while (fread(&e, sizeof(Event), 1, eventFile) == 1)
-    {
-        if (e.id == targetID)
-        {
-            found = 1;
-            break;
-        }
-    }
-
-    // if id not found
-    if (!found)
-    {
-        printf("\nEvent ID %d not found\n", targetID);
-        fclose(eventFile);
-        return;
-    }
-
-    // if the event has no staff slots left
-    if (e.remainingStaff <= 0)
-    {
-        printf("\nThis event already has its full staff, sorry!\n");
-        fclose(eventFile);
-        return;
-    }
-
-    // Opens file with binary access
+    // Opens file with append binary access
     FILE *file = fopen("employees.dat", "ab");
     if (file == NULL)
     {
         printf("Error: Cannot open file. \n");
-        fclose(eventFile);
         return;
     }
 
     Employee emp;
+    
     // Assigns the next ID
     emp.employeeID = employee_id_manager();
-    emp.eventID = targetID;
 
     printf("\nEmployee ID: %d\n", emp.employeeID);
-    printf("Event: %s\n", e.title);
 
     printf("Enter Name: \n");
     scanf(" %[^\n]", emp.name);
@@ -147,18 +101,124 @@ void register_employee(void)
     {
         printf("Invalid salary. \n");
         fclose(file);
+        return;
+    }
+
+    // Writes the new entry to the file
+    fwrite(&emp, sizeof(Employee), 1, file);
+    fclose(file);
+
+    printf("Employee Registered! \n");
+}
+
+// Assigns an existing employee to an event
+void assign_employee(void)
+{
+    // checking the employee exists
+    FILE *empFile = fopen("employees.dat", "rb");
+    if (empFile == NULL)
+    {
+        printf("\nNo employees found, first register an employee. ");
+        return;
+    }
+
+    int empID;
+    int eventID;
+    int found = 0;
+    Employee emp;
+
+    printf("\nEnter Employee ID to assign: ");
+    scanf("%d", &empID);
+
+    while (fread(&emp, sizeof(Employee), 1, empFile) == 1)
+    {
+        if (emp.employeeID == empID)
+        {
+            found = 1;
+            break;
+        }
+    }
+    fclose(empFile);
+
+    if (!found)
+    {
+        printf("\nEmployee ID %d not found\n", empID);
+        return;
+    }
+
+    // checking the event exists and has a free staff slot
+    FILE *eventFile = fopen("events.dat", "rb+");
+    if (eventFile == NULL)
+    {
+        printf("\nNo events found, first try creating an event. ");
+        return;
+    }
+
+    Event e;
+    found = 0;
+
+    printf("Enter Event ID to assign %s to: ", emp.name);
+    scanf("%d", &eventID);
+
+    while (fread(&e, sizeof(Event), 1, eventFile) == 1)
+    {
+        if (e.id == eventID)
+        {
+            found = 1;
+            break;
+        }
+    }
+
+    if (!found)
+    {
+        printf("\nEvent ID %d not found\n", eventID);
         fclose(eventFile);
         return;
     }
 
-    // Write the info to file
-    fwrite(&emp, sizeof(Employee), 1, file);
+    if (e.remainingStaff <= 0)
+    {
+        printf("\nThis event already has its full staff, sorry!\n");
+        fclose(eventFile);
+        return;
+    }
+
+    // blocking duplicate assignment
+    FILE *file = fopen("assignments.dat", "rb");
+    if (file != NULL)
+    {
+        Assignment check;
+        while (fread(&check, sizeof(Assignment), 1, file) == 1)
+        {
+            if (check.employeeID == empID && check.eventID == eventID)
+            {
+                printf("\n%s is already assigned to this event.\n", emp.name);
+                fclose(file);
+                fclose(eventFile);
+                return;
+            }
+        }
+        fclose(file);
+    }
+
+    // saving the assignment
+    file = fopen("assignments.dat", "ab");
+    if (file == NULL)
+    {
+        printf("Error: Cannot open file. \n");
+        fclose(eventFile);
+        return;
+    }
+
+    Assignment asg;
+    asg.employeeID = empID;
+    asg.eventID = eventID;
+    fwrite(&asg, sizeof(Assignment), 1, file);
     fclose(file);
 
-    // Rewinds file to read from start
-    rewind(eventFile);
+    // taking one staff slot
+    rewind(eventFile); // moves indicator to beginning
 
-    // using the temp file method to take one staff slot
     FILE *temp = fopen("temp.dat", "wb");
     if (temp == NULL)
     {
@@ -170,7 +230,7 @@ void register_employee(void)
     Event tempEvent;
     while (fread(&tempEvent, sizeof(Event), 1, eventFile) == 1)
     {
-        if (tempEvent.id == targetID)
+        if (tempEvent.id == eventID)
         {
             tempEvent.remainingStaff--;
         }
@@ -185,7 +245,7 @@ void register_employee(void)
     remove("events.dat");
     rename("temp.dat", "events.dat");
 
-    printf("Employee Registered! \n");
+    printf("%s assigned to %s!\n", emp.name, e.title);
 }
 
 void employee_menu(void)
@@ -196,6 +256,7 @@ void employee_menu(void)
         printf("\nEmployee Menu\n");
         printf("1. Register an Employee\n");
         printf("2. Show all Employee\n");
+        printf("3. Assign Employee to Event\n");
         printf("0. Back\n");
 
         printf("Enter coice: \n");
@@ -208,6 +269,9 @@ void employee_menu(void)
             break;
         case 2:
             show_employees();
+            break;
+        case 3:
+            assign_employee();
             break;
         default:
             break;
