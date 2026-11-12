@@ -11,6 +11,7 @@ int main()
         printf("Type any number from the list to enter\n");
         printf("1. Event Management\n");
         printf("2. Attendee Management\n");
+        printf("3. Employee Management\n");
         printf("0. Exit Program\n");
 
         scanf("%d", &choice);
@@ -24,6 +25,10 @@ int main()
             case 2:
                 // Attendee Management Function called from attendee.c
                 attendee_menu();
+                break;
+            case 3:
+                // Employee Management Function called from employee.c
+                employee_menu();
                 break;
             case 0:
                 printf("Exiting Program. adiós!\n");
