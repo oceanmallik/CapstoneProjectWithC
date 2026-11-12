@@ -142,6 +142,14 @@ void update_event(void)
     case 6:
         printf("Enter new seat capacity: \n");
         scanf("%d", &newCapacity);
+
+        // Eliminates negative values
+        if (newCapacity <= 0)
+        {
+            printf("Negative values not allowed. \n");
+            fclose(file);
+            return;
+        }
         break;
     case 7:
         printf("Enter new registration fee: \n");
