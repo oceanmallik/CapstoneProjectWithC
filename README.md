@@ -38,12 +38,23 @@
 | Attendee Management | Update an Attendee | 3. Phone | UD |
 | Attendee Management | Update an Attendee | 0. Back | UD |
 | Attendee Management | | 0. Back | D |
-| Employee Management | | 1. Register an Employee | D |
+| Employee Management | | 1. Register an Employee (bio only) | D |
 | Employee Management | | 2. Show All Employees | D |
-| Employee Management | | 3. Search Employee by Event ID | UD |
-| Employee Management | | 4. Update an Employee | UD |
-| Employee Management | | 5. Delete an Employee | UD |
+| Employee Management | | 3. Assign Employee to Event | D |
+| Employee Management | | 4. Unassign Employee from Event | UD |
+| Employee Management | | 5. Show Staff of an Event | UD |
+| Employee Management | | 6. Update an Employee | UD |
+| Employee Management | | 7. Delete an Employee | UD |
 | Employee Management | | 0. Back | D |
+
+## Data files (created automatically)
+
+| File | Holds |
+|------|-------|
+| events.dat | Events, with seat and staff capacity |
+| attendees.dat | Attendees, each linked to one event |
+| employees.dat | Employee bio details |
+| assignments.dat | Links between employees and events (one employee can work many events) |
 
 ## To compile this project with gcc: 
 
