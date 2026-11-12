@@ -33,8 +33,9 @@
 | Attendee Management | | 3. Cancel Registration | D |
 | Attendee Management | | 0. Back | D |
 | Employee Management | | 1. Register an Employee | UD |
-| Employee Management | | 2. Search Attendees by Event ID | UD |
-| Employee Management | | 3. Assign Employee | UD |
+| Employee Management | | 2. Show All Employees | D |
+| Employee Management | | 3. Search Attendees by Event ID | UD |
+| Employee Management | | 4. Assign Employee | UD |
 | Employee Management | | 0. Back | D |
 
 ## To compile this project with gcc: 
