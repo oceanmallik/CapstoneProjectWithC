@@ -11,6 +11,8 @@ typedef struct
     char room[100];
     int seatCapacity;
     int remainingSeats;
+    int staffCapacity;
+    int remainingStuff;
     double registrationFee;
 } Event;
 
