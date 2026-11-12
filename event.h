@@ -12,7 +12,7 @@ typedef struct
     int seatCapacity;
     int remainingSeats;
     int staffCapacity;
-    int remainingStuff;
+    int remainingStaff;
     double registrationFee;
 } Event;
 
