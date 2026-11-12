@@ -9,6 +9,7 @@ typedef struct
     char phone[20];
     char role[50];
     double salary;
+    int eventID;
 } Employee;
 
 // Functions: 

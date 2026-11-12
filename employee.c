@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "employee.h"
+#include "event.h"
 
 // Simply prints the employees
 void show_employees(void)
@@ -22,6 +23,7 @@ void show_employees(void)
     while (fread(&emp, sizeof(Employee), 1, file) == 1)
     {
         printf("\nEmployee ID: %d\n", emp.employeeID);
+        printf("Event ID: %d\n", emp.eventID);
         printf("Name: %s\n", emp.name);
         printf("Email: %s\n", emp.email);
         printf("Phone: %s\n", emp.phone);
@@ -62,35 +64,80 @@ int employee_id_manager(void)
     return maxID + 1;
 }
 
-// Creates new entry of employees on employees.dat file
+// Registers an employee to an event
 void register_employee(void)
 {
-    // Opens file with append binary access
+    // Opens the file with Read and Write access
+    FILE *eventFile = fopen("events.dat", "rb+");
+
+    // Checks if the file is empty or not
+    if (eventFile == NULL)
+    {
+        printf("\nNo events found, first try creating an event. ");
+        return;
+    }
+
+    int targetID;
+    int found = 0;
+    Event e;
+
+    printf("\nEnter Event ID to assign the employee to: ");
+    scanf("%d", &targetID);
+
+    // checks if the event is real or not (existence)
+    while (fread(&e, sizeof(Event), 1, eventFile) == 1)
+    {
+        if (e.id == targetID)
+        {
+            found = 1;
+            break;
+        }
+    }
+
+    // if id not found
+    if (!found)
+    {
+        printf("\nEvent ID %d not found\n", targetID);
+        fclose(eventFile);
+        return;
+    }
+
+    // if the event has no staff slots left
+    if (e.remainingStaff <= 0)
+    {
+        printf("\nThis event already has its full staff, sorry!\n");
+        fclose(eventFile);
+        return;
+    }
+
+    // Opens file with binary access
     FILE *file = fopen("employees.dat", "ab");
     if (file == NULL)
     {
         printf("Error: Cannot open file. \n");
+        fclose(eventFile);
         return;
     }
 
     Employee emp;
     // Assigns the next ID
     emp.employeeID = employee_id_manager();
+    emp.eventID = targetID;
 
     printf("\nEmployee ID: %d\n", emp.employeeID);
+    printf("Event: %s\n", e.title);
 
-    // the width limits match the sizes in the Employee struct, so nothing overflows
     printf("Enter Name: \n");
-    scanf(" %99[^\n]", emp.name);
+    scanf(" %[^\n]", emp.name);
 
     printf("Enter Email: \n");
-    scanf(" %99[^\n]", emp.email);
+    scanf(" %[^\n]", emp.email);
 
     printf("Enter Phone: \n");
-    scanf(" %19[^\n]", emp.phone);
+    scanf(" %[^\n]", emp.phone);
 
     printf("Enter Role: \n");
-    scanf(" %49[^\n]", emp.role);
+    scanf(" %[^\n]", emp.role);
 
     printf("Enter Salary: \n");
     scanf("%lf", &emp.salary);
@@ -100,12 +147,43 @@ void register_employee(void)
     {
         printf("Invalid salary. \n");
         fclose(file);
+        fclose(eventFile);
         return;
     }
 
-    // Writes the new entry to the file
+    // Write the info to file
     fwrite(&emp, sizeof(Employee), 1, file);
     fclose(file);
+
+    // Rewinds file to read from start
+    rewind(eventFile);
+
+    // using the temp file method to take one staff slot
+    FILE *temp = fopen("temp.dat", "wb");
+    if (temp == NULL)
+    {
+        printf("Error creating file. \n");
+        fclose(eventFile);
+        return;
+    }
+
+    Event tempEvent;
+    while (fread(&tempEvent, sizeof(Event), 1, eventFile) == 1)
+    {
+        if (tempEvent.id == targetID)
+        {
+            tempEvent.remainingStaff--;
+        }
+
+        fwrite(&tempEvent, sizeof(Event), 1, temp);
+    }
+
+    fclose(eventFile);
+    fclose(temp);
+
+    // deletes events.dat(old) and renames temp.dat to events.dat (new)
+    remove("events.dat");
+    rename("temp.dat", "events.dat");
 
     printf("Employee Registered! \n");
 }

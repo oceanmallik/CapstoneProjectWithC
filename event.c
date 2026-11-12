@@ -71,6 +71,11 @@ void create_event(void)
     // Nobody gets registered at the beginning, all the seats remains available
     e.remainingSeats = e.seatCapacity;
 
+    printf("Enter Staff Limit: \n");
+    scanf("%d", &e.staffCapacity);
+    // No employee is assigned at the beginning, all the staff slots remain available
+    e.remainingStaff = e.staffCapacity;
+
     printf("Enter Registration Fee: \n");
     scanf("%lf", &e.registrationFee);
 
@@ -284,6 +289,7 @@ void show_events(void)
         printf("Data/Time: %s\n", e.dateTime);
         printf("Venue: %s, Room: %s\n", e.venue, e.room);
         printf("Seats Available: %d/%d\n", e.remainingSeats, e.seatCapacity);
+        printf("Staff Slots Available: %d/%d\n", e.remainingStaff, e.staffCapacity);
         printf("Registration Fee: ৳%.2f\n", e.registrationFee);
     }
 
@@ -392,6 +398,7 @@ void search_event(void)
                 printf("Data/Time: %s\n", e.dateTime);
                 printf("Venue: %s, Room: %s\n", e.venue, e.room);
                 printf("Seats Available: %d/%d\n", e.remainingSeats, e.seatCapacity);
+                printf("Staff Slots Available: %d/%d\n", e.remainingStaff, e.staffCapacity);
                 printf("Registration Fee: ৳%.2f\n", e.registrationFee);
                 found = 1;
                 // found, so no need to read anymore
