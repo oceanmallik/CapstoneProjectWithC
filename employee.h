@@ -3,15 +3,18 @@
 
 typedef struct
 {
-    int participantID;
+    int employeeID;
     char name[100];
     char email[100];
     char phone[20];
-    int eventID;
-} Attendee;
+    char role[50];
+    double salary;
+} Employee;
 
 // Functions: 
 void employee_menu(void);
+void register_employee(void);
+void show_employees(void);
 
 
 #endif
