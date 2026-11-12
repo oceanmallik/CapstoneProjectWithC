@@ -10,6 +10,7 @@
 |------|---------|--------|--------|
 | Main | | 1. Event Management | D |
 | Main | | 2. Attendee Management | D |
+| Main | | 3. Employee Management | D |
 | Main | | 0. Exit Program | D |
 | Event Management | | 1. Create Event | D |
 | Event Management | | 2. Show All Events | D |
@@ -31,6 +32,10 @@
 | Attendee Management | | 2. Search Attendees by Event ID | D |
 | Attendee Management | | 3. Cancel Registration | D |
 | Attendee Management | | 0. Back | D |
+| Employee Management | | 1. Register an Employee | UD |
+| Employee Management | | 2. Search Attendees by Event ID | UD |
+| Employee Management | | 3. Assign Employee | UD |
+| Employee Management | | 0. Back | D |
 
 ## To compile this project with gcc: 
 
