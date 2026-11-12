@@ -40,5 +40,5 @@
 ## To compile this project with gcc: 
 
 ```c
-gcc program.c event.c attendee.c -o program
+gcc program.c event.c attendee.c employee.c -o program
 ```
