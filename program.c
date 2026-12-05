@@ -2,6 +2,7 @@
 #include "event.h"
 #include "attendee.h"
 #include "employee.h"
+#include "payment.h"
 
 int main()
 {
@@ -13,6 +14,7 @@ int main()
         printf("1. Event Management\n");
         printf("2. Attendee Management\n");
         printf("3. Employee Management\n");
+        printf("4. Payment Management\n");
         printf("0. Exit Program\n");
 
         scanf("%d", &choice);
@@ -30,6 +32,10 @@ int main()
             case 3:
                 // Employee Management Function called from employee.c
                 employee_menu();
+                break;
+            case 4:
+                // Payment Management Function called from payment.c
+                payment_menu();
                 break;
             case 0:
                 printf("Exiting Program. adiós!\n");

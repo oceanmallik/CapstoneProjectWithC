@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include "attendee.h"
 #include "event.h"
+#include "payment.h"
 
 void search_attendee(void)
 {
@@ -36,6 +37,9 @@ void search_attendee(void)
             printf("Name: %s\n", a.name);
             printf("Email: %s\n", a.email);
             printf("Phone: %s\n", a.phone);
+
+            // using ternary oparator so it prints paid/unpain instead of 1 or 0
+            printf("Payment Status: %s\n", a.paid ? "Paid" : "Unpaid");
 
             found = 1;
         }
@@ -162,6 +166,7 @@ void cancel_registration(void)
     int targetID;
     int found = 0;
     int eventID = 0;
+    int wasPaid = 0;
     Attendee a;
 
     printf("\nEnter participant ID to cancel: ");
@@ -175,6 +180,7 @@ void cancel_registration(void)
         {
             found = 1;
             eventID = a.eventID;
+            wasPaid = a.paid;
         }
         // not the target, so it saves to temp
         else
@@ -197,8 +203,17 @@ void cancel_registration(void)
     remove("attendees.dat");
     rename("temp.dat", "attendees.dat");
 
+    // removes the payment record of the attendee
+    remove_payment(targetID);
+
     // Part 2: giving back the seat
-    FILE *eventFile = fopen("events.dat", "rb");
+    // Only paid attendees were holding a seat
+    FILE *eventFile = NULL;
+    if (wasPaid)
+    {
+        eventFile = fopen("events.dat", "rb");
+    }
+    
     if (eventFile != NULL)
     {
         temp = fopen("temp.dat", "wb");
@@ -293,6 +308,12 @@ void register_attendee(void)
 
     a.participantID = attendee_id_manager();
     a.eventID = targetID;
+    a.paid = 0;
+
+    if (e.registrationFee <= 0)
+    {
+        a.paid = 1;
+    }
 
     printf("\nParticipant ID: %d\n", a.participantID);
     printf("Event: %s (Fee: ৳%.2f)\n", e.title, e.registrationFee);
@@ -309,6 +330,13 @@ void register_attendee(void)
     // Write the info to file
     fwrite(&a, sizeof(Attendee), 1, file);
     fclose(file);
+
+    if (!a.paid)
+    {
+        fclose(eventFile);
+        printf("Attendee Registered! Pay the fee now. \n");
+        return;
+    }
 
     // Rewinds file to read from start
     rewind(eventFile);
