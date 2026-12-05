@@ -8,6 +8,7 @@ typedef struct
     char email[100];
     char phone[20];
     int eventID;
+    int paid; // 0 er mane unpaid
 } Attendee;
 
 // Functions: 
