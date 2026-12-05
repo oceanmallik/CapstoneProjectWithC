@@ -43,6 +43,7 @@ manage employees assigned to events.
 | Main | | 1. Event Management | D |
 | Main | | 2. Attendee Management | D |
 | Main | | 3. Employee Management | D |
+| Main | | 4. Payment Management | D |
 | Main | | 0. Exit Program | D |
 | Event Management | | 1. Create Event | D |
 | Event Management | | 2. Show All Events | D |
@@ -78,6 +79,9 @@ manage employees assigned to events.
 | Employee Management | | 6. Update an Employee | UD |
 | Employee Management | | 7. Delete an Employee | UD |
 | Employee Management | | 0. Back | D |
+| Payment Management | | 1. Make a Payment | D |
+| Payment Management | | 2. Check Payment Status | D |
+| Payment Management | | 0. Back | D |
 
 ## Requirements
 
