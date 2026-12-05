@@ -313,6 +313,8 @@ void delete_event()
     if (temp == NULL)
     {
         printf("Error creating file. \n");
+        fclose(file);
+        return;
     }
 
     int targetID;
