@@ -93,7 +93,7 @@ manage employees assigned to events.
 From the project directory, compile the program with:
 
 ```bash
-gcc program.c event.c attendee.c employee.c -o program
+gcc program.c event.c attendee.c employee.c payment.c -o program
 ```
 
 Then start it with:
