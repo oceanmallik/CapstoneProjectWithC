@@ -50,7 +50,7 @@ manage employees assigned to events.
 | Event Management | | 3. Search an Event | D |
 | Event Management | Search an Event | 1. Search by ID | D |
 | Event Management | Search an Event | Other search types | UD |
-| Event Management | | 4. Update an Event | UD |
+| Event Management | | 4. Update an Event | D |
 | Event Management | Update an Event | 1. Title | D |
 | Event Management | Update an Event | 2. Description | D |
 | Event Management | Update an Event | 3. Date and Time | D |
@@ -58,7 +58,7 @@ manage employees assigned to events.
 | Event Management | Update an Event | 5. Room | D |
 | Event Management | Update an Event | 6. Seat Capacity | D |
 | Event Management | Update an Event | 7. Registration Fee | D |
-| Event Management | Update an Event | 8. Staff Limit | UD |
+| Event Management | Update an Event | 8. Staff Limit | D |
 | Event Management | Update an Event | 0. Back | D |
 | Event Management | | 5. Delete an Event | D |
 | Event Management | | 0. Back | D |

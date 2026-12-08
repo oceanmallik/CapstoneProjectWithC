@@ -105,6 +105,7 @@ void update_event(void)
     char newText[200];
     double newFee = 0;
     int newCapacity = 0;
+    int newStaff = 0;
 
     printf("\nEnter Event ID to update: ");
     scanf("%d", &targetID);
@@ -117,6 +118,7 @@ void update_event(void)
     printf("5. Room\n");
     printf("6. Seat Capacity\n");
     printf("7. Registration Fee\n");
+    printf("8. Staff Limit\n");
     printf("0. Back\n");
 
     printf("Enter Choice: \n");
@@ -160,6 +162,17 @@ void update_event(void)
         printf("Enter new registration fee: \n");
         scanf("%lf", &newFee);
         break;
+    case 8:
+        printf("Enter new staff limit: \n");
+        scanf("%d", &newStaff);
+
+        if (newStaff < 0)
+        {
+            printf("Negative values not allowed. \n");
+            fclose(file);
+            return;
+        }
+        break;
     case 0:
         fclose(file);
         return;
@@ -184,6 +197,7 @@ void update_event(void)
     Event e;
     int registered = 0;
     int tooSmall = 0;
+    int assigned = 0;
 
     // Reads every record, copies, target gets new title
     while (fread(&e, sizeof(Event), 1, file) == 1)
@@ -230,6 +244,21 @@ void update_event(void)
             case 7:
                 e.registrationFee = newFee;
                 break;
+            case 8:
+                assigned = e.staffCapacity - e.remainingStaff;
+
+                if (newStaff < assigned)
+                {
+                    tooSmall = 1; //stops assigning already below assined staffs
+                }
+                else
+                {
+                    // adjusts slots so it matches both integers
+                    e.staffCapacity = newStaff;
+                    e.remainingStaff = newStaff - assigned;
+                }
+
+                break;
             }
         }
 
@@ -250,7 +279,14 @@ void update_event(void)
     else if (found && tooSmall)
     {
         remove("temp.dat");
-        printf("Cannot set %d cause %d attendees already registered. \n", newCapacity, registered);
+        if (choice == 6)
+        {
+            printf("Cannot set %d cause %d attendees already registered. \n", newCapacity, registered);
+        }
+        else
+        {
+            printf("Cannot set %d cause %d staff already assigned. \n", newStaff, assigned);
+        }
     }
     else
     {
