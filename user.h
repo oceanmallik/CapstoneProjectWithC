@@ -15,7 +15,7 @@ typedef struct
 } User;
 
 // Functions:
-int user_id_manager(void)
+int user_id_manager(void);
 
 
 #endif
