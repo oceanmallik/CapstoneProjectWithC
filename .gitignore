@@ -8,3 +8,6 @@
 // Also unignore other files
 !*.gitignore
 !*.md
+
+// Unignore test files for testing
+!input.txt
