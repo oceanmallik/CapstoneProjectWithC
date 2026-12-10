@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include "employee.h"
 #include "event.h"
 
@@ -75,7 +76,7 @@ void register_employee(void)
     }
 
     Employee emp;
-    
+
     // Assigns the next ID
     emp.employeeID = employee_id_manager();
 
@@ -248,6 +249,140 @@ void assign_employee(void)
     printf("%s assigned to %s!\n", emp.name, e.title);
 }
 
+// Existing employee updater
+void update_employee(void)
+{
+    // Opens file with Read access
+    FILE *file = fopen("employees.dat", "rb");
+
+    // checks if file empty
+    if (file == NULL)
+    {
+        printf("\nNo employees found to update\n");
+        return;
+    }
+
+    int targetID;
+    int choice;
+    char newText[100];
+    double newSalary = 0;
+
+    printf("\nEnter Employee ID to update: ");
+    scanf("%d", &targetID);
+
+    printf("\nWhat information to update? \n");
+    printf("1. Name\n");
+    printf("2. Email\n");
+    printf("3. Phone\n");
+    printf("4. Role\n");
+    printf("5. Salary\n");
+    printf("0. Back\n");
+
+    printf("Enter Choice: \n");
+    scanf("%d", &choice);
+
+    switch (choice)
+    {
+    case 1:
+        printf("Enter new name: \n");
+        scanf(" %[^\n]", newText);
+        break;
+    case 2:
+        printf("Enter new email: \n");
+        scanf(" %[^\n]", newText);
+        break;
+    case 3:
+        printf("Enter new phone: \n");
+        scanf(" %[^\n]", newText);
+        break;
+    case 4:
+        printf("Enter new role: \n");
+        scanf(" %[^\n]", newText);
+        break;
+    case 5:
+        printf("Enter new salary: \n");
+        scanf("%lf", &newSalary);
+
+        // salary cannot be negative
+        if (newSalary < 0)
+        {
+            printf("Invalid salary. \n");
+            fclose(file);
+            return;
+        }
+        break;
+    case 0:
+        fclose(file);
+        return;
+    default:
+        printf("Invalid Input\n");
+        fclose(file);
+        return;
+    }
+
+    // using the temp file method
+    // Opening file with Write access
+    FILE *temp = fopen("temp.dat", "wb");
+
+    if (temp == NULL)
+    {
+        printf("Error creating file. \n");
+        fclose(file);
+        return;
+    }
+
+    int found = 0;
+    Employee emp;
+
+    // Reads every record, copies, target gets the new info
+    while (fread(&emp, sizeof(Employee), 1, file) == 1)
+    {
+        if (emp.employeeID == targetID)
+        {
+            found = 1;
+
+            switch (choice)
+            {
+            case 1:
+                strcpy(emp.name, newText);
+                break;
+            case 2:
+                strcpy(emp.email, newText);
+                break;
+            case 3:
+                strcpy(emp.phone, newText);
+                break;
+            case 4:
+                strcpy(emp.role, newText);
+                break;
+            case 5:
+                emp.salary = newSalary;
+                break;
+            }
+        }
+
+        // saves the records to temp file
+        fwrite(&emp, sizeof(Employee), 1, temp);
+    }
+
+    fclose(file);
+    fclose(temp);
+
+    // deletes old employees.dat file and renames temp.dat to employees.dat
+    if (found)
+    {
+        remove("employees.dat");
+        rename("temp.dat", "employees.dat");
+        printf("Employee ID %d updated successfully!\n", targetID);
+    }
+    else
+    {
+        // this run if anything not found to change
+        remove("temp.dat");
+        printf("Employee ID %d not found. \n", targetID);
+    }
+}
+
 void employee_menu(void)
 {
     int choice = -1;
@@ -257,6 +392,7 @@ void employee_menu(void)
         printf("1. Register an Employee\n");
         printf("2. Show all Employee\n");
         printf("3. Assign Employee to Event\n");
+        printf("4. Update an Employee\n");
         printf("0. Back\n");
 
         printf("Enter coice: \n");
@@ -272,6 +408,9 @@ void employee_menu(void)
             break;
         case 3:
             assign_employee();
+            break;
+        case 4:
+            update_employee();
             break;
         default:
             break;

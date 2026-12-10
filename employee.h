@@ -23,5 +23,6 @@ void employee_menu(void);
 void register_employee(void);
 void show_employees(void);
 void assign_employee(void);
+void update_employee(void);
 
 #endif
