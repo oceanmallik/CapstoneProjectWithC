@@ -3,6 +3,7 @@
 #include "attendee.h"
 #include "employee.h"
 #include "payment.h"
+#include "user.h"
 
 int main()
 {
