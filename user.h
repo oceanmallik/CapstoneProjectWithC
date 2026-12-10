@@ -15,7 +15,13 @@ typedef struct
 } User;
 
 // Functions:
-int user_id_manager(void);
-
+void user_menu(void);
+void add_user(int role);
+void show_users(void);
+void delete_user(void);
+void update_user(void);
+int login(void);
+int has_access(int role, int menu);
+char *role_name(int role);
 
 #endif

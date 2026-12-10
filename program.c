@@ -8,17 +8,44 @@
 int main()
 {
     int choice;
+    int i;
+
+    // menu names, the menu number - 1 is the position
+    char *menuNames[5] = {"Event Management", "Attendee Management", "Employee Management", "Payment Management", "User Management"};
+
+    // login first, 0 means the login failed
+    int role = login();
+
+    if (role == 0)
+    {
+        printf("Login failed. Exiting Program.\n");
+        return 0;
+    }
+
     do
     {
         printf("EVENT MANAGEMENT SYSTEM\n");
+        printf("Logged in as: %s\n", role_name(role));
         printf("Type any number from the list to enter\n");
-        printf("1. Event Management\n");
-        printf("2. Attendee Management\n");
-        printf("3. Employee Management\n");
-        printf("4. Payment Management\n");
+
+        // only the menus allowed for the role are shown
+        for (i = 1; i <= 5; i++)
+        {
+            if (has_access(role, i))
+            {
+                printf("%d. %s\n", i, menuNames[i - 1]);
+            }
+        }
         printf("0. Exit Program\n");
 
         scanf("%d", &choice);
+
+        // exit is for everyone, other options need access
+        if (choice != 0 && !has_access(role, choice))
+        {
+            printf("Invalid option or access denied, Sorry! \n");
+            continue;
+        }
 
         switch(choice)
         {
@@ -38,11 +65,13 @@ int main()
                 // Payment Management Function called from payment.c
                 payment_menu();
                 break;
+            case 5:
+                // User Management Function called from user.c
+                user_menu();
+                break;
             case 0:
                 printf("Exiting Program. adiós!\n");
                 break;
-            default:
-                printf("Invalid option, Sorry! Please choose 1 or 0. \n");
         }
     }
     while (choice != 0);
