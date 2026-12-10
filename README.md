@@ -16,6 +16,12 @@ From the project directory, compile the program with:
 gcc program.c event.c attendee.c employee.c payment.c -o program
 ```
 
+Input Test files first:
+
+```bash
+./program < input.txt
+```
+
 Then start it with:
 
 ```bash
