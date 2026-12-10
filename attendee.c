@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include "attendee.h"
 #include "event.h"
 #include "payment.h"
@@ -137,7 +138,60 @@ void update_attendee(void)
             fclose(file);
             return;
     }
-    // Main code will go here, I will work later...
+    // using the temp file method
+    // file open with write access
+    FILE *temp = fopen("temp.dat", "wb");
+
+    if (temp == NULL)
+    {
+        printf("Error creating files. \n");
+        fclose(file);
+        return;
+    }
+
+    int found = 0;
+    Attendee a;
+
+    // Read everything and copy record to temp file
+    while (fread(&a, sizeof(Attendee), 1, file) == 1)
+    {
+        if (a.participantID == targetID)
+        {
+            found = 1;
+            switch (choice)
+            {
+            case 1:
+                strcpy(a.name, newText);
+                break;
+            case 2:
+                strcpy(a.email, newText);
+                break;
+            case 3:
+                strcpy(a.phone, newText);
+                break;
+            }
+        }
+
+
+        fwrite(&a, sizeof(Attendee), 1, temp);
+    }
+
+
+    fclose(file);
+    fclose(temp);
+
+
+    if (found)
+    {
+        remove("attendees.dat");
+        rename("temp.dat", "attendees.dat");
+        printf("Participant ID %d updated successfully!. \n", targetID);
+    }
+    else
+    {
+        remove("temp.dat");
+        printf("Participant ID %d not found. \n", targetID);
+    }
 }
 
 // registration canceletion or deletion
@@ -384,6 +438,7 @@ void attendee_menu(void)
         printf("1. Register an Attendee\n");
         printf("2. Search for an Attendee with Event ID\n");
         printf("3. Cancel Attendee Registration\n");
+        printf("4. Update an Attendee\n");
         printf("0. Back\n");
 
         printf("Enter coice: \n");
@@ -399,6 +454,9 @@ void attendee_menu(void)
                 break;
             case 3:
                 cancel_registration();
+                break;
+            case 4:
+                update_attendee();
                 break;
             default:
                 break;
