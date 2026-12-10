@@ -3,8 +3,8 @@
 
 #define SUPER_ADMIN 1
 #define ADMIN 2
-#define manager 3
-#define cashier 4
+#define MANAGER 3
+#define CASHIER 4
 
 typedef struct
 {
