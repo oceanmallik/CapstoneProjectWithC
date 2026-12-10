@@ -1,4 +1,4 @@
-#ifdef USER_H
+#ifndef USER_H
 #define USER_H
 
 #define SUPER_ADMIN 1
@@ -15,6 +15,7 @@ typedef struct
 } User;
 
 // Functions:
+int user_id_manager(void)
 
 
 #endif
