@@ -13,7 +13,7 @@
 From the project directory, compile the program with:
 
 ```bash
-gcc program.c event.c attendee.c employee.c payment.c -o program
+gcc program.c event.c attendee.c employee.c payment.c user.c -o program
 ```
 
 Input Test files first:
