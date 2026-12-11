@@ -18,8 +18,14 @@ gcc program.c event.c attendee.c employee.c payment.c user.c -o program
 
 Input Test files first:
 
+On Linux:
 ```bash
 ./program < input.txt
+```
+
+On Windows:
+```bash
+Get-Content input.txt | .\program.exe
 ```
 
 Then start it with:
