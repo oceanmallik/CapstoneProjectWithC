@@ -55,7 +55,7 @@ On Linux:
 
 On Windows:
 ```bash
-./program
+./program.exe
 ```
 
 ### This project is documented at [here](https://github.com/oceanmallik/CapstoneProjectWithC/releases/tag/Documentation)
